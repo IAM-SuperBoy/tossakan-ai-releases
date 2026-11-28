@@ -34,10 +34,26 @@
   channel, project, task, sub-task, and agent, so you always know where the spend is going.
 - ⚡ **Fast everywhere** — a modern web UI and an equally polished terminal UI, both rendered
   locally so nothing feels sluggish.
-- 🎨 **Artifacts** — `tossakan` creates, browses, edits, and exports rich HTML slide decks
-  and canvas artifacts alongside your work.
+- 🎨 **Living Artifacts** — `tossakan` creates, browses, edits, and exports interactive Slide
+  Decks, rich Documents, formula-driven Spreadsheets, and KPI Dashboards directly alongside your
+  work, complete with bidirectional Office (Word, Excel, PowerPoint) and CSV import/export.
+- 🔌 **Enterprise Connectors** — securely integrate agents with your engineering toolchain (GitHub,
+  GitLab, Jira, Linear, Postgres, Snowflake, Datadog, Slack, and custom REST/GraphQL APIs) with
+  environment-aware scoping (dev/staging/production) and AI-assisted instruction refinement.
+- 🌲 **Conflict-free parallel tasks** — tasks execute in isolated Git worktrees snapshotting your
+  dirty working tree; finished work cleanly 3-way merges back without file conflicts or race conditions.
+- ⏰ **Automated schedules & cron** — configure one-shot timers or recurring cron triggers (`/schedule`)
+  to run background digests, code health audits, and recurring pipelines unattended.
+- ⚡ **Declarative Flow DAGs** — run multi-agent workflows from `.toml` files with the standalone
+  `flow` CLI, or export interactive task plans directly into unattended CI/CD pipelines.
+- 🎙️ **Offline native voice dictation** — dictate prompts hands-free with real-time, zero-latency
+  native speech recognition on macOS (`SFSpeechRecognizer`) and Windows (`System.Speech`), completely offline.
+- 💬 **Instant asides without interrupting** — ask quick side questions with `/btw <question>` while
+  an agent is executing a multi-step task, getting immediate answers without context pollution or pausing.
+- 🛡️ **Granular safety modes** — switch between `/readonly` (confirm before write), `/nonet` (air-gapped
+  offline mode), and `/god` (fully autonomous overnight execution with zero prompts).
 - 🎯 **Never blocked** — kick off long-running tasks and keep working on something else; tasks
-  **survive crashes, restarts, and power outages** and pick up right where they left off.
+  **survive crashes, restarts, and power outages** with `--resume` self-healing and pick up right where they left off.
 - 🗂️ **Git-for-AI-work task orchestration** — declare dependencies once, run independent work in
   parallel, and export any plan to re-run anywhere, including CI/CD.
 - 🔍 **Complete transparency** — timestamped, auditable decision trails make debugging and
@@ -359,7 +375,8 @@ The web UI is a multi-pane workspace. Core views:
 | **FileView** | Browse and open project files in the browser without leaving the session. |
 | **Terminal** | In-browser terminal attached to the workspace — run commands beside the agent. |
 | **Browser** | Embedded browser the agent (and you) can drive — open pages and verify UI changes in place. |
-| **Artifacts** | Browse, create, edit, clone, promote, and export rich HTML slide decks and canvas state. |
+| **Artifacts** | Multi-format visual workspace for Slide Decks, Documents, Spreadsheets, and Dashboards with Office (Word, Excel, PowerPoint) and CSV import/export, live sidecar chat, and precision block targeting. |
+| **Connectors** | Manage enterprise service integrations across Git, SDLC, Databases, Monitoring, Security, Knowledge, and custom APIs with environment scoping. |
 | **Plan** | Structured plan for the current idea — ordered steps, dependencies, status, and progress. |
 | **Task** | Individual tasks on that plan — running, waiting, done, or blocked. |
 | **SubAgent** | Delegated sub-agents in isolation — their own transcript and status, without crowding main chat. |
@@ -476,6 +493,12 @@ is on; a server install keeps the same durability independent of any one laptop 
 | 🛠️ **Real tools, not just chat** | The AI edits files, tracks tickets, checks in code, sends messages, and browses the web — not just suggestions. |
 | 📖 **Reusable playbooks** | Named, repeatable playbooks for recurring work (planning, reviewing, looking things up). |
 | 🧠 **Shared memory** | Facts at four nested levels (idea → channel → project → global); narrowest match wins. |
+| 🌲 **Worktree isolation** | Run parallel tasks in isolated Git worktrees snapshotted from your dirty working tree with clean 3-way merge on completion. |
+| ⏰ **Schedules & cron** | One-shot timers and recurring cron triggers (`/schedule`) for unattended background tasks and digests. |
+| ⚡ **Declarative Flow DAGs** | Export plans (`tasks_to_flow`) and run standalone DAG pipelines from `.toml` files with the `flow` CLI. |
+| 🎙️ **Native offline voice** | Hands-free speech recognition in macOS and Windows chat input powered by local OS engines. |
+| 🎨 **Living Artifacts** | Interactive canvases for Slide Decks, Documents, Spreadsheets, and Dashboards with Office (Word, Excel, PowerPoint) and CSV import/export, live sidecar chat, and precision block targeting. See [Living Artifacts](#living-artifacts-decks-docs-sheets--dashboards). |
+| 🔌 **Enterprise Connectors** | Connect agents securely to GitHub, GitLab, Jira, Linear, Postgres, Snowflake, Datadog, Slack, and custom APIs with environment scoping. See [Enterprise Connectors](#enterprise-connectors). |
 | 🕓 **Full historical record** | Every message, decision, and AI action is a persistent, searchable record — not a disappearing chat. |
 | 🌍 **Multi-language support** | Works in the language you write in; response language follows the active LLM/model. |
 | 🔐 **Google/GitHub/Okta SSO** *(multi_users/team only)* | Sign in with Google, GitHub, or Okta — no separate team credentials. **Not on the public `single_user` download** (no SSO screen on this release). |
@@ -486,6 +509,8 @@ is on; a server install keeps the same durability independent of any one laptop 
 |---|---|
 | 📊 **Usage stats** | Built-in stats on activity and AI usage at **idea** (`/stat`) and **channel** (`/channel stat`) scope — zoom from one idea out to the whole channel. |
 | 💰 **Per-person cost allocation** *(multi_users/team only)* | Cost is broken down and attributed to each individual, not just a single team-wide total. |
+| 🛡️ **Safety modes** | Granular execution permissions (`/readonly`, `/nonet`, `/god`) tailored for careful review vs. unattended overnight execution. |
+| 💬 **Non-interrupting asides** | Ask quick side questions with `/btw` while agents run mid-task without queueing or context pollution. |
 | 🗺️ **Built-in code graph** | Indexes the codebase for structural lookups, and keeps the index updated as the code changes — no separate indexing step to remember. |
 
 ## Who sees what
@@ -506,6 +531,134 @@ Every message, decision, and AI action is kept as a persistent record per channe
 ephemeral chat session. See [Why the durable record matters](#why-the-durable-record-matters-all-license-modes)
 for disconnect/resume behavior. Planned ahead: semantic search over past discussion, and a full
 audit trail of AI actions.
+
+---
+
+## Living Artifacts (Decks, Docs, Sheets & Dashboards)
+
+Living Artifacts bridge conversational AI with tangible visual deliverables. Instead of ephemeral
+chat messages or loose files, `tossakan` provides an integrated multi-modality canvas workspace
+where you and AI agents collaborate directly on rich documents, presentations, workbooks, and
+dashboards in real time.
+
+### Four Visual Modalities
+
+| Modality | Key Capabilities | Formats & Integrations |
+|---|---|---|
+| 📽️ **Slide Decks (`deck`)** | Dynamic presentation canvas with pan & zoom, auto slide generation from ideas, corporate design templates (*Pitch*, *Minimal*, *Corporate*, *Neon*, *Slate*), slide reordering, presentation mode, and speaker notes. | Export to **PowerPoint (`.pptx`)** and **PDF (`.pdf`)** with preserved typography and layouts. |
+| 📄 **Living Documents (`doc`)** | Rich structured documentation canvas with multi-tab chapters, headings, blockquotes, code fences, and page breaks. Supports block-level AI directives (`/explain`, `/summarize`, `/rewrite`) for in-place text synthesis. | Bidirectional import & export for **Microsoft Word (`.docx`, `.doc`)**, **Markdown (`.md`, `.txt`)**, and standalone styled **HTML (`.html`)**. |
+| 📊 **Formula Spreadsheets (`sheet`)** | Virtualized workbook grid with multi-sheet tabs, live syntax-highlighted formula bar, built-in formula engine (`SUM`, `AVERAGE`, `COUNT`, `MIN`, `MAX`, `IF`, etc.), row & column freeze panes (`ตรึงแนว`), cell borders, and color fills with opacity control. | Bidirectional import & export for **CSV (`.csv`)** and **Microsoft Excel (`.xls`, `.xlsx`)**. |
+| 📈 **KPI Dashboards (`dashboard`)** | Real-time operational and engineering metric dashboards. Customizable grid of KPI cards, trend graphs, auto-refresh polling intervals, and quick-jump time range selectors (*Last 24h*, *Last 7d*, *Last 30d*, custom date range). | Live in-browser telemetry monitoring. |
+
+### Collaboration & AI Features
+
+- 👥 **Real-time Presences** — See live cursor positions and active presence badges for teammates and autonomous agents co-editing the canvas simultaneously.
+- 💬 **Dedicated Sidecar Chat** — Every artifact features an integrated, collapsible sidecar chat thread. Discuss, critique, and direct edits specifically for that artifact without polluting the main idea chat.
+- 🎯 **Precision Block Targeting** — Click any specific slide, section heading, table cell, or metric widget to prompt the AI for targeted edits. The agent rewrites only the selected element while keeping surrounding content untouched.
+- 🎨 **Dynamic Theme Engine** — Seamlessly adapts to light and dark modes with harmonized contrast palettes, custom accents, and typography.
+- ⏪ **Version Checkpoints & History** — Snapshots are preserved across turns, allowing one-click visual rollbacks and branching of artifact states.
+- 🚀 **Hierarchy Scoping & Promotion** — Artifacts live at the idea scope by default and can be promoted (`/artifact promote`) to channel-wide or project-wide visibility for organization-wide reuse.
+
+---
+
+## Enterprise Connectors
+
+Enterprise Connectors bridge `tossakan` agents securely into your engineering toolchain, cloud
+infrastructure, databases, and collaboration platforms. Agents can inspect tickets, create pull requests,
+query metrics, inspect database schemas, and trigger builds under strict permission guardrails.
+
+### Preset Categories (Out of the Box)
+
+| Category | Supported Integrations | Agent Operations |
+|---|---|---|
+| 🐙 **Git & Code Hosting** | GitHub, GitLab, Bitbucket | Repository search, code cloning, branch creation, pull request generation, and commit management with branch protection checks. |
+| 🔄 **SDLC & CI/CD** | Jira, Linear, Jenkins, GitHub Actions | Ticket triage, sprint backlog management, status transitions, pipeline triggering, and automated build failure root-cause analysis. |
+| 📋 **Project Management** | Trello, ClickUp, Asana, Monday.com | Task assignment, board synchronization, milestone tracking, and cross-team work handoffs. |
+| 🗄️ **Databases & Warehouses** | PostgreSQL, MySQL, Redis, Snowflake, BigQuery | Read-only analytics, schema introspection, table structure inspection, and database migration helper scripts. |
+| 📊 **Monitoring & Observability** | Datadog, Grafana, Sentry, Prometheus | Error log analysis, metric querying, trace inspection, and automated incident triage. |
+| 🛡️ **Security & Secrets** | SonarQube, HashiCorp Vault, AWS Secrets Manager | Static vulnerability scanning, security compliance checks, and secure credential injection. |
+| 📚 **Knowledge & Collaboration** | Confluence, Notion, Slack, Microsoft Teams, Google Docs | Internal wiki search, documentation retrieval, channel notifications, and team handoffs. |
+| ⚡ **Custom APIs & Services** | Generic REST, GraphQL, Webhooks, OpenAPI | Connect any proprietary internal microservice or endpoint with custom auth headers and payload schemas. |
+
+### Enterprise Guardrails & Architecture
+
+- 🛡️ **Environment-Aware Scoping** — Scope connectors globally, per-project, per-channel, or by environment tier (`dev`, `staging`, `production`). Safety policies prevent destructive commands on production while allowing autonomous actions in development.
+- 🧠 **AI-Assisted Instruction Refinement** — Built-in AI prompt refiner (`onRefineWithAi`) helps you draft natural-language operating rules and safety constraints for each connector (e.g., *"Confirm before closing customer tickets"* or *"Never execute DROP or ALTER statements"*).
+- 🔐 **Zero-Leak Credential Vault** — Sensitive API tokens, private keys, and service passwords are encrypted and injected only at runtime inside sandboxed executors. Raw credentials are never leaked to conversation transcripts or browser clients.
+- 📦 **Export & Import** — Export connector configurations to JSON for automated team provisioning, with options to securely include or strip encrypted credentials.
+
+---
+
+## Advanced Execution, Automation & Resilience
+
+`tossakan` is engineered for dependable, unattended production workflows. Beyond interactive chat,
+it includes a standalone pipeline runtime, automated cron triggers, conflict-free Git worktrees,
+and crash recovery.
+
+### Declarative Flow DAG Pipelines (`flow` CLI)
+
+The standalone `flow` CLI binary (`rust/crates/flow`) executes declarative directed acyclic graphs
+(DAGs) of AI-agent nodes defined in `.toml` configs:
+
+```bash
+flow run <config.toml>        # execute the flow with streaming progress
+flow validate <config.toml>   # validate DAG dependency structure (no LLM calls)
+flow list <config.toml>       # inspect node topology and per-node model assignments
+```
+
+- **Tasks to Flow Bridge** — Any interactive plan and its dependencies in the web UI can be exported
+  directly to a flow TOML config (`tasks_to_flow`), allowing teams to develop plans interactively and then
+  execute them repeatedly in CI/CD via `flow run`.
+- **Per-Node Model Overrides** — Assign different models or providers to individual steps (e.g. fast models
+  for code search; reasoning models for architecture and review).
+- **Process-Group Isolation & Timeouts** — Subprocess execution with graceful cancellation and timeout policies.
+
+### Automated Schedules & Cron Triggers (`/schedule`)
+
+Set up background agents to run automatically on a recurring schedule or one-shot countdown:
+
+```bash
+/schedule 300 "Check server logs for anomalies"             # one-shot timer (5 minutes)
+/schedule "0 9 * * 1-5" "Summarize unmerged PRs & blockers"   # recurring cron (weekdays at 9am)
+```
+
+- **Unattended Dispatch** — Scheduled jobs fire independently on the server; your browser tab does not need to stay open.
+- **Workflow Automation** — Schedule a prompt that invokes `run_flow` or triggers multi-agent reviews to build unattended maintenance routines.
+
+### Conflict-Free Git Worktree Isolation
+
+When executing parallel tasks on a plan, `tossakan` protects your workspace using isolated Git worktrees:
+
+- **Dirty Snapshot Branching** — A task configured with `worktree` isolation forks an isolated worktree from a live snapshot of your dirty working tree, so uncommitted changes are safely carried into the task.
+- **Safe 3-Way Merge** — On completion, the task cleanly 3-way merges results back into your working copy as uncommitted changes (without moving branch HEADs or committing prematurely).
+- **Conflict Safeguards** — If conflicting changes occur between parallel tasks, the task is flagged as `done_conflicts` with an auto-generated patch file, preserving partial progress without corrupting your build.
+
+### Crash Recovery & Self-Healing (`--resume`)
+
+When started with the `--resume` flag (`tossakan.sh start --resume`), the server self-heals in-flight operations:
+
+- **In-Flight Registry (`inflight_subagents`)** — Actively running tasks and sub-agents maintain persistent heartbeats in the database.
+- **Stale Dead Run Reaping** — If the machine reboots or the process terminates abruptly, stale runs are automatically cleaned up on next startup.
+- **Automatic Re-Dispatch** — Any plan with `InProgress` or `Interrupted` tasks is automatically re-dispatched and resumed right where it left off, with zero manual intervention.
+
+### Safety Modes & Execution Guardrails
+
+Control agent autonomy based on the sensitivity of the task:
+
+| Mode | Command | Behavior |
+|---|---|---|
+| **Read-Only** | `/readonly` | Agent can read files, inspect trees, and analyze code, but prompts for explicit human approval before writing or editing. |
+| **No-Network** | `/nonet` | Completely disables external network access for strictly air-gapped or offline development. |
+| **God Mode** | `/god` | Escalated permission mode auto-approving every tool call without prompts — built for trusted, autonomous overnight jobs. |
+| **Permission Slider** | `/permission` | Interactively dial tool approval strictness up or down per session. |
+
+### Interactive Workflow Conveniences
+
+- 💬 **Instant Asides (`/btw <question>`)** — Ask quick side questions while the agent is executing a long task without pausing execution, queuing behind in-flight tools, or polluting the conversation context.
+- 🎙️ **Offline Native Speech-to-Text** — Dictate prompts directly into chat with zero cloud latency using local OS speech recognition (`SFSpeechRecognizer` on macOS via Swift, `System.Speech` on Windows via C#).
+- 📋 **Active Queue Management** — View, edit (`/edit-queue`), revise (`/revise-queue`), or cancel (`/cancel-queue`) messages submitted while the agent is busy before execution begins.
+- 🎭 **Communication Styles & Personas (`/personality`)** — Switch the agent's tone on the fly between `direct`, `concise`, `friendly`, `analytical`, or `professional`.
+- 🗃️ **Scoped Environment & User Variables (`/env`, `/variable`)** — Manage scoped environment variables, secret tokens, and prompt template parameters with encrypted JSON export/import.
 
 ---
 
@@ -560,6 +713,23 @@ the command palette, or run any of the commands below directly.
 | `/effort` | Set how hard the agent should try on the next turn. |
 | `/skill` | Browse and run installed skills / playbooks. |
 | `/mcp` | Browse, add, enable/disable, or remove MCP (Model Context Protocol) servers, scoped to global, project, or channel. |
+| `/connector` | Open the profile panel on the Connectors section to configure, test, and manage enterprise integrations. |
+| `/artifact` | Open the Artifacts manager and canvas workspace (browse, view, clone, promote, or export). |
+| `/artifact list` | List active artifacts across idea, channel, and project scopes. |
+| `/artifact show <id>` | Open a specific artifact directly in the canvas viewer. |
+| `/artifact new <topic>` | Generate a new presentation deck, document, or canvas on a topic. |
+| `/artifact add-slide <instructions>` | Append a new slide to the active presentation deck. |
+| `/artifact clone <id>` | Clone an existing artifact into a new editable draft. |
+| `/artifact promote <id> <tier>` | Promote an artifact to `channel` or `project` tier. |
+| `/artifact export <id> [pptx\|pdf]` | Export presentation decks to PowerPoint or PDF. |
+| `/schedule` | Set a one-shot countdown or recurring cron schedule for background jobs. |
+| `/btw <question>` | Ask a quick side question without pausing or interrupting the running agent. |
+| `/personality` | Adjust communication style (`direct`, `concise`, `friendly`, `analytical`, `professional`). |
+| `/readonly` | Toggle read-only mode (inspect/read files; asks before every write). |
+| `/nonet` | Toggle network access (air-gapped/offline execution). |
+| `/god` | Toggle autonomous god mode (auto-approves all tool calls without prompts). |
+| `/env` | Open profile panel on Environment variables. |
+| `/variable` | Open profile panel on User variables. |
 | `/agent` | Inspect or manage running sub-agents. |
 
 ### Memory, search & review
@@ -586,6 +756,8 @@ the command palette, or run any of the commands below directly.
 |---|---|
 | `/clear` | Clear the on-screen view (durable record is untouched). |
 | `/compact` | Summarize older context to free room for new work. |
+| `/edit-queue` | Edit pending queued messages while agent is busy. |
+| `/cancel-queue` | Cancel pending queued messages before execution. |
 | `/permission` | Adjust tool-permission mode for this session. |
 | `/invite` | Invite teammates into the current channel. *(multi_users/team only — not on the public `single_user` download.)* |
 
