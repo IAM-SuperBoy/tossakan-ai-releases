@@ -8,6 +8,7 @@
 
   <p>
     <img alt="Platform" src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-5b8cff?style=flat-square" />
+    <img alt="Version" src="https://img.shields.io/badge/version-v2.12.0-a78bfa?style=flat-square" />
     <img alt="Release" src="https://img.shields.io/badge/release-latest-7ee3c3?style=flat-square" />
     <img alt="License" src="https://img.shields.io/badge/distribution-binaries%20only-9aa4b8?style=flat-square" />
   </p>
