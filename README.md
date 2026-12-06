@@ -11,6 +11,7 @@
     <img alt="Version" src="https://img.shields.io/badge/version-v2.12.0-a78bfa?style=flat-square" />
     <img alt="Release" src="https://img.shields.io/badge/release-latest-7ee3c3?style=flat-square" />
     <img alt="License" src="https://img.shields.io/badge/distribution-binaries%20only-9aa4b8?style=flat-square" />
+    <img alt="Author" src="https://img.shields.io/badge/author-Nattawut%20Ngampatipatpong-f59e0b?style=flat-square" />
   </p>
 </div>
 
@@ -767,4 +768,5 @@ the command palette, or run any of the commands below directly.
 
 ## Support
 
+Created by **Nattawut Ngampatipatpong**.  
 For issues or questions, contact: **iam.tossakan.ai@gmail.com**
