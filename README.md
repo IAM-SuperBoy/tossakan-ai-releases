@@ -8,7 +8,7 @@
 
   <p>
     <img alt="Platform" src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-5b8cff?style=flat-square" />
-    <img alt="Version" src="https://img.shields.io/badge/version-v2.12.0-a78bfa?style=flat-square" />
+    <img alt="Version" src="https://img.shields.io/badge/version-v2.14.0-a78bfa?style=flat-square" />
     <img alt="Release" src="https://img.shields.io/badge/release-latest-7ee3c3?style=flat-square" />
     <img alt="License" src="https://img.shields.io/badge/distribution-binaries%20only-9aa4b8?style=flat-square" />
     <img alt="Author" src="https://img.shields.io/badge/author-Nattawut%20Ngampatipatpong-f59e0b?style=flat-square" />
@@ -19,6 +19,12 @@
 > plans, tasks, tools, A2A owner controls). It does **not** include multi-account SSO or inviting
 > separate teammates. Team / `multi_users` is a separate licensed mode — see
 > [What is Tossakan?](#what-is-tossakan).
+
+**Quick Navigation:** [Why Tossakan?](#why-tossakan) · [Install](#install) · [Run in Browser](#run) · [Project → Channel → Idea](#project--channel--idea) · [Web Interface](#web-interface) · [Living Artifacts](#living-artifacts-decks-docs-sheets--dashboards) · [Enterprise Connectors](#enterprise-connectors) · [Automation & Flow](#advanced-execution-automation--resilience) · [Useful Commands](#useful-commands) · [Support](#support)
+
+<p align="center">
+  <a href="assets/full-workspace-chat.png"><img src="assets/full-workspace-chat.png" alt="Tossakan AI multi-pane web workspace" width="900" /></a>
+</p>
 
 ---
 
@@ -116,7 +122,14 @@ the background and get your terminal back immediately:
 ~/.local/share/tossakan-releases/tossakan.sh start -d
 ```
 
-Open your browser to the URL printed on start to use the web UI.
+**To use Tossakan, open your favorite web browser** (Chrome, Edge, Safari, Firefox, Arc, etc.) and navigate to the URL printed on start (for example `http://localhost:3000`):
+
+```text
+Web UI listening on http://localhost:3000
+→ Open http://localhost:3000/projects/<project>/channels/main
+```
+
+Once opened in your browser, you can switch Projects, Channels, and Ideas from the left sidebar, chat with the agent in the center pane, and open Files, Editor, Terminal, Browser, or Artifacts side-by-side.
 
 Manage the running stack with:
 
@@ -310,6 +323,10 @@ Project                    ← the overall codebase/workspace
 Create or switch ideas from the client (see [Useful commands](#useful-commands)). Shared memory
 follows the same hierarchy, narrowest to broadest: idea → channel → project → global.
 
+<p align="center">
+  <a href="assets/project-channel-idea.png"><img src="assets/project-channel-idea.png" alt="Project, Channel, and Idea switcher" width="760" /></a>
+</p>
+
 ## Agent-to-Agent (A2A)
 
 Any idea can optionally become a standalone agent — a thing anyone can call, not just you. The
@@ -340,11 +357,15 @@ invites are a **team-license** capability — see [What is Tossakan?](#what-is-t
 
 ## Web interface
 
-Tossakan is used primarily through a **web interface** in the browser. After `start`, open the
-URL printed in the terminal — no separate desktop app is required for day-to-day work.
+Tossakan runs directly in **your favorite web browser** — after `start`, simply open the
+URL printed in the terminal in Chrome, Edge, Safari, Firefox, or Arc (no separate desktop app is required).
 
 In **`single_user`**, that browser session is yours alone. In **`multi_users` / team**, everyone
 invited to the channel sees the same idea, channel, and agent session.
+
+<p align="center">
+  <a href="assets/full-workspace-chat.png"><img src="assets/full-workspace-chat.png" alt="Full Tossakan workspace showing Projects, Channels, Ideas, Tasks, Chat in the middle, and Editor" width="900" /></a>
+</p>
 
 ### Why web-first
 
@@ -386,6 +407,32 @@ The web UI is a multi-pane workspace. Core views:
 Arrange and switch these views in the workspace so coding, browsing, planning, and chat stay
 together. Follow along on **Chat** / **Plan** / **Task**, or pin **FileView**, **Terminal**, and
 **Browser** next to the same conversation.
+
+### Planning & Isolated Task Execution
+
+Ask the agent to plan a multi-step change and it builds a dependency-ordered **Plan** and **Task** DAG in the **Tasks** panel, running isolated tasks in parallel or in dedicated Git worktrees:
+
+<p align="center">
+  <a href="assets/planning-workflow.png"><img src="assets/planning-workflow.png" alt="Planning workflow with TaskWrite DAG and Tasks panel" width="900" /></a>
+</p>
+
+Drill into any task or sub-agent to inspect its live transcript and status without cluttering the main chat, or use the integrated **Editor**, **Terminal**, and **Browser** panes side-by-side:
+
+<p align="center">
+  <a href="assets/tasks-subagents.png"><img src="assets/tasks-subagents.png" alt="Isolated task detail and live transcript" width="760" /></a>
+</p>
+
+<p align="center">
+  <a href="assets/editor-panel.png"><img src="assets/editor-panel.png" alt="Integrated code editor panel" width="760" /></a>
+</p>
+
+<p align="center">
+  <a href="assets/terminal-panel.png"><img src="assets/terminal-panel.png" alt="In-browser terminal panel" width="760" /></a>
+</p>
+
+<p align="center">
+  <a href="assets/browser-panel.png"><img src="assets/browser-panel.png" alt="Embedded browser panel" width="760" /></a>
+</p>
 
 > **Install note:** the full web stack (chat UI + browser-worker) needs Node.js. If you installed
 > mux only, use the terminal client instead — see the note under [Run](#run).
@@ -561,6 +608,18 @@ dashboards in real time.
 - ⏪ **Version Checkpoints & History** — Snapshots are preserved across turns, allowing one-click visual rollbacks and branching of artifact states.
 - 🚀 **Hierarchy Scoping & Promotion** — Artifacts live at the idea scope by default and can be promoted (`/artifact promote`) to channel-wide or project-wide visibility for organization-wide reuse.
 
+<p align="center">
+  <a href="assets/artifact-panel.png"><img src="assets/artifact-panel.png" alt="Living Artifacts workspace showing Deck, Doc, Sheet, and Dashboard modalities" width="900" /></a>
+</p>
+
+<p align="center">
+  <a href="assets/artifact-doc.png"><img src="assets/artifact-doc.png" alt="Living Document (Doc) with multi-tab chapters, formatting bar, and AI directives" width="900" /></a>
+</p>
+
+<p align="center">
+  <a href="assets/artifact-sheet.png"><img src="assets/artifact-sheet.png" alt="Formula Spreadsheet (Sheet) with live SUM/percent formulas, freeze panes, and multi-sheet tabs" width="900" /></a>
+</p>
+
 ---
 
 ## Enterprise Connectors
@@ -588,6 +647,10 @@ query metrics, inspect database schemas, and trigger builds under strict permiss
 - 🧠 **AI-Assisted Instruction Refinement** — Built-in AI prompt refiner (`onRefineWithAi`) helps you draft natural-language operating rules and safety constraints for each connector (e.g., *"Confirm before closing customer tickets"* or *"Never execute DROP or ALTER statements"*).
 - 🔐 **Zero-Leak Credential Vault** — Sensitive API tokens, private keys, and service passwords are encrypted and injected only at runtime inside sandboxed executors. Raw credentials are never leaked to conversation transcripts or browser clients.
 - 📦 **Export & Import** — Export connector configurations to JSON for automated team provisioning, with options to securely include or strip encrypted credentials.
+
+<p align="center">
+  <a href="assets/connectors-panel.png"><img src="assets/connectors-panel.png" alt="Enterprise Connectors scoped by environment" width="840" /></a>
+</p>
 
 ---
 
@@ -694,6 +757,23 @@ Switching models or providers is a dropdown choice, not a reconfiguration.
 
 Slash commands work the same in the web UI and the terminal. Type `/` in the chat input to open
 the command palette, or run any of the commands below directly.
+
+<p align="center">
+  <a href="assets/slash-picker.png"><img src="assets/slash-picker.png" alt="Slash command and skill autocomplete palette" width="520" /></a>
+</p>
+
+Use `/btw <question>` for quick out-of-band questions without interrupting the running agent, or `/profile` to manage your account profile and preferences:
+
+<p align="center">
+  <a href="assets/btw-dialog.png"><img src="assets/btw-dialog.png" alt="Out-of-band /btw sidecar question dialog" width="560" /></a>
+  <a href="assets/user-profile.png"><img src="assets/user-profile.png" alt="User profile settings dialog" width="460" /></a>
+</p>
+
+Manage environment-scoped and encrypted variables with `/env` or `/variable`:
+
+<p align="center">
+  <a href="assets/variables-panel.png"><img src="assets/variables-panel.png" alt="Environment and user variables panel" width="840" /></a>
+</p>
 
 ### Navigate workspace
 
