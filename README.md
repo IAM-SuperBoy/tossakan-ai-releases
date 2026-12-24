@@ -8,7 +8,7 @@
 
   <p>
     <img alt="Platform" src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-5b8cff?style=flat-square" />
-    <img alt="Version" src="https://img.shields.io/badge/version-v2.15.0-a78bfa?style=flat-square" />
+    <img alt="Version" src="https://img.shields.io/badge/version-v2.16.0-a78bfa?style=flat-square" />
     <img alt="Release" src="https://img.shields.io/badge/release-latest-7ee3c3?style=flat-square" />
     <img alt="License" src="https://img.shields.io/badge/distribution-binaries%20only-9aa4b8?style=flat-square" />
     <img alt="Author" src="https://img.shields.io/badge/author-Nattawut%20Ngampatipatpong-f59e0b?style=flat-square" />
@@ -423,6 +423,10 @@ Drill into any task or sub-agent to inspect its live transcript and status witho
 </p>
 
 <p align="center">
+  <a href="assets/subagents-panel.png"><img src="assets/subagents-panel.png" alt="Sub-agent board with live streams, reports, and token costs" width="900" /></a>
+</p>
+
+<p align="center">
   <a href="assets/editor-panel.png"><img src="assets/editor-panel.png" alt="Integrated code editor panel" width="760" /></a>
 </p>
 
@@ -620,6 +624,10 @@ dashboards in real time.
   <a href="assets/artifact-sheet.png"><img src="assets/artifact-sheet.png" alt="Formula Spreadsheet (Sheet) with live SUM/percent formulas, freeze panes, and multi-sheet tabs" width="900" /></a>
 </p>
 
+<p align="center">
+  <a href="assets/artifact-dashboard.png"><img src="assets/artifact-dashboard.png" alt="Live telemetry Dashboard artifact bound to Prometheus and Postgres widgets" width="900" /></a>
+</p>
+
 ---
 
 ## Enterprise Connectors
@@ -760,6 +768,7 @@ the command palette, or run any of the commands below directly.
 
 <p align="center">
   <a href="assets/slash-picker.png"><img src="assets/slash-picker.png" alt="Slash command and skill autocomplete palette" width="520" /></a>
+  <a href="assets/model-picker.png"><img src="assets/model-picker.png" alt="Multi-provider model picker with provider brand icons" width="460" /></a>
 </p>
 
 Use `/btw <question>` for quick out-of-band questions without interrupting the running agent, or `/profile` to manage your account profile and preferences:
