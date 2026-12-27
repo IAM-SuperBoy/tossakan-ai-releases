@@ -20,10 +20,14 @@
 > separate teammates. Team / `multi_users` is a separate licensed mode — see
 > [What is Tossakan?](#what-is-tossakan).
 
-**Quick Navigation:** [Why Tossakan?](#why-tossakan) · [Install](#install) · [Run in Browser](#run) · [Project → Channel → Idea](#project--channel--idea) · [Web Interface](#web-interface) · [Living Artifacts](#living-artifacts-decks-docs-sheets--dashboards) · [Enterprise Connectors](#enterprise-connectors) · [Automation & Flow](#advanced-execution-automation--resilience) · [Useful Commands](#useful-commands) · [Support](#support)
+**Quick Navigation:** [Why Tossakan?](#why-tossakan) · [Install](#install) · [Run in Browser](#run) · [Project → Channel → Idea](#project--channel--idea) · [Web Interface](#web-interface) · [Living Artifacts](#living-artifacts-decks-docs-sheets--dashboards) · [Enterprise Connectors](#enterprise-connectors) · [Process & Debug](#process-monitor--multi-stack-debugger-process) · [Automation & Flow](#advanced-execution-automation--resilience) · [Useful Commands](#useful-commands) · [Support](#support)
 
 <p align="center">
   <a href="assets/full-workspace-chat.png"><img src="assets/full-workspace-chat.png" alt="Tossakan AI multi-pane web workspace" width="900" /></a>
+</p>
+
+<p align="center">
+  <a href="assets/tossakan-walkthrough.gif"><img src="assets/tossakan-walkthrough.gif" alt="Interactive walkthrough: Process Picker, Breakpoints, Telemetry, Research Feed & A2A (Light & Dark)" width="900" /></a>
 </p>
 
 ---
@@ -32,50 +36,42 @@
 
 **An AI workforce that works while you work on something else.**
 
-- 🤖 **Agents everywhere** — one interface to run as many ideas and agents as you need: a main
-  conversation, on-demand specialist sub-agents, and background task agents, all running in
-  parallel in ONE tool. Agents can even call other agents (A2A) to hand off work with zero human
-  in the middle.
-- 💾 **Nothing ever gets lost** — every message, file change, and agent decision is stored and
-  searchable forever, with the full reasoning chain behind each one.
-- 💰 **See exactly what you're spending** — cost is tracked and shown at every level: idea,
-  channel, project, task, sub-task, and agent, so you always know where the spend is going.
-- ⚡ **Fast everywhere** — a modern web UI and an equally polished terminal UI, both rendered
-  locally so nothing feels sluggish.
-- 🎨 **Living Artifacts** — `tossakan` creates, browses, edits, and exports interactive Slide
-  Decks, rich Documents, formula-driven Spreadsheets, and KPI Dashboards directly alongside your
-  work, complete with bidirectional Office (Word, Excel, PowerPoint) and CSV import/export.
-- 🔌 **Enterprise Connectors** — securely integrate agents with your engineering toolchain (GitHub,
-  GitLab, Jira, Linear, Postgres, Snowflake, Datadog, Slack, and custom REST/GraphQL APIs) with
-  environment-aware scoping (dev/staging/production) and AI-assisted instruction refinement.
-- 🌲 **Conflict-free parallel tasks** — tasks execute in isolated Git worktrees snapshotting your
-  dirty working tree; finished work cleanly 3-way merges back without file conflicts or race conditions.
-- ⏰ **Automated schedules & cron** — configure one-shot timers or recurring cron triggers (`/schedule`)
-  to run background digests, code health audits, and recurring pipelines unattended.
-- ⚡ **Declarative Flow DAGs** — run multi-agent workflows from `.toml` files with the standalone
-  `flow` CLI, or export interactive task plans directly into unattended CI/CD pipelines.
-- 🎙️ **Offline native voice dictation** — dictate prompts hands-free with real-time, zero-latency
-  native speech recognition on macOS (`SFSpeechRecognizer`) and Windows (`System.Speech`), completely offline.
-- 💬 **Instant asides without interrupting** — ask quick side questions with `/btw <question>` while
-  an agent is executing a multi-step task, getting immediate answers without context pollution or pausing.
-- 🛡️ **Granular safety modes** — switch between `/readonly` (confirm before write), `/nonet` (air-gapped
-  offline mode), and `/god` (fully autonomous overnight execution with zero prompts).
-- 🎯 **Never blocked** — kick off long-running tasks and keep working on something else; tasks
-  **survive crashes, restarts, and power outages** with `--resume` self-healing and pick up right where they left off.
-- 🗂️ **Git-for-AI-work task orchestration** — declare dependencies once, run independent work in
-  parallel, and export any plan to re-run anywhere, including CI/CD.
-- 🔍 **Complete transparency** — timestamped, auditable decision trails make debugging and
-  compliance painless.
-- 🧠 **Isolated task memory** — every task gets its own context, so spawning 100 of them never
-  bloats or slows down your main conversation.
-- 🔄 **Swap models like batteries** — switch between Claude, Gemini, GPT, and others at the
-  project, idea, or task level with zero rewrites.
+### Core Features
+
+- 🤖 **Parallel agents & A2A** — run a main conversation, specialist sub-agents, and background
+  task agents in one workspace. Any idea can also be exposed as an A2A agent that other agents call.
+- 🌲 **Conflict-free task orchestration** — declare dependencies once, run independent tasks in
+  parallel inside isolated Git worktrees, and cleanly 3-way merge finished work back.
+- 💾 **Durable memory & crash recovery** — every message, file change, and decision is persisted
+  and searchable forever; `--resume` picks up in-flight tasks right where they left off.
+- 💰 **Per-level cost & model control** — track spend at idea, channel, project, task, and agent
+  level, and swap between Claude, Gemini, GPT, Bedrock, Ollama, and more with zero rewrites.
+- ⚡ **Web-first multi-pane workspace** — Chat, FileView, Terminal, Browser, Plan, Task, SubAgent,
+  and Process & Debug side-by-side (plus a maintained terminal UI).
+- 🛡️ **Granular safety modes** — switch between `/readonly`, `/nonet` (air-gapped), and `/god`
+  (autonomous overnight) per session.
+
+### Optional & Power-User Features
+
 - 🐞 **Process Monitor & Multi-Stack Debugger (`/process`)** — discover, monitor, and debug running
   processes and devices across C/C++, Rust, Swift/Xcode, Go, Python, Node.js, Java, and Android
   using platform-native debuggers (`lldb-dap`, `gdb`, `jdb`, CDP, `dlv`, `debugpy`) with shared
   User/Tossakan breakpoints, live telemetry, and ANSI-colored logs.
-- 👥 **Built for real teams** — shared, async-friendly workspaces where everyone sees not just
-  what an agent did, but *why*.
+- 🎨 **Living Artifacts** — create, edit, and export interactive Slide Decks, rich Documents,
+  formula-driven Spreadsheets, and KPI Dashboards with bidirectional Office (Word, Excel,
+  PowerPoint) and CSV import/export.
+- 🔌 **Enterprise Connectors** — integrate with GitHub, GitLab, Jira, Linear, Postgres, Snowflake,
+  Datadog, Slack, and custom REST/GraphQL APIs with environment-aware scoping (`dev`/`staging`/`prod`).
+- ⚡ **Declarative Flow DAGs** — run multi-agent workflows from `.toml` files with the standalone
+  `flow` CLI, or export interactive task plans directly into CI/CD pipelines.
+- ⏰ **Automated schedules & cron** — configure one-shot timers or recurring cron triggers (`/schedule`)
+  for unattended digests, health audits, and maintenance pipelines.
+- 🎙️ **Offline native voice dictation** — hands-free, zero-latency speech recognition on macOS
+  (`SFSpeechRecognizer`) and Windows (`System.Speech`), completely offline.
+- 💬 **Instant asides (`/btw`)** — ask quick side questions mid-task without pausing execution or
+  polluting the main context.
+- 🧠 **Isolated task memory & full audit trail** — every task gets its own context (never bloats
+  main chat), with timestamped decision trails and team-ready shared workspaces.
 
 > **TL;DR:** Agents that run in parallel, remember everything, show you exactly what they cost,
 > and never lose your work — even across a crash.
@@ -107,6 +103,27 @@ gh release download latest --repo IAM-SuperBoy/tossakan-ai-releases -p 'install.
 ```powershell
 irm https://github.com/IAM-SuperBoy/tossakan-ai-releases/releases/latest/download/install.ps1 | iex
 ```
+
+<details>
+<summary><strong>Verify downloads (SHA-256)</strong></summary>
+
+Every release includes `SHA256SUMS.txt` so you can verify downloaded archives and binaries before running them:
+
+**macOS / Linux:**
+```bash
+curl -fsSL https://github.com/IAM-SuperBoy/tossakan-ai-releases/releases/latest/download/SHA256SUMS.txt -o SHA256SUMS.txt
+# Verify downloaded file(s) present in the current directory:
+sha256sum -c --ignore-missing SHA256SUMS.txt   # Linux
+shasum -a 256 -c SHA256SUMS.txt                 # macOS
+```
+
+**Windows PowerShell:**
+```powershell
+Get-FileHash .\tossakan-windows-x86_64.exe -Algorithm SHA256
+# Compare with the matching entry in SHA256SUMS.txt
+```
+
+</details>
 
 ## Run
 
