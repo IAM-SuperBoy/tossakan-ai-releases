@@ -7,11 +7,11 @@
   <p><strong>The world's most advanced AI harness.</strong></p>
 
   <p>
-    <img alt="Platform" src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-5b8cff?style=flat-square" />
-    <img alt="Version" src="https://img.shields.io/badge/version-v2.17.0-a78bfa?style=flat-square" />
-    <img alt="Release" src="https://img.shields.io/badge/release-latest-7ee3c3?style=flat-square" />
-    <img alt="License" src="https://img.shields.io/badge/distribution-binaries%20only-9aa4b8?style=flat-square" />
-    <img alt="Author" src="https://img.shields.io/badge/author-Nattawut%20Ngampatipatpong-f59e0b?style=flat-square" />
+    <img alt="Platform" src="assets/badge-platform.svg" />
+    <img alt="Version" src="assets/badge-version.svg" />
+    <img alt="Release" src="assets/badge-release.svg" />
+    <img alt="License" src="assets/badge-license.svg" />
+    <img alt="Author" src="assets/badge-author.svg" />
   </p>
 </div>
 
@@ -70,6 +70,10 @@
   bloats or slows down your main conversation.
 - 🔄 **Swap models like batteries** — switch between Claude, Gemini, GPT, and others at the
   project, idea, or task level with zero rewrites.
+- 🐞 **Process Monitor & Multi-Stack Debugger (`/process`)** — discover, monitor, and debug running
+  processes and devices across C/C++, Rust, Swift/Xcode, Go, Python, Node.js, Java, and Android
+  using platform-native debuggers (`lldb-dap`, `gdb`, `jdb`, CDP, `dlv`, `debugpy`) with shared
+  User/Tossakan breakpoints, live telemetry, and ANSI-colored logs.
 - 👥 **Built for real teams** — shared, async-friendly workspaces where everyone sees not just
   what an agent did, but *why*.
 
@@ -336,6 +340,10 @@ goal, which skills are allowed, and concurrency — closed by default until opte
 feature among many; see [Useful commands](#useful-commands) for how to open its settings from
 the client.
 
+<p align="center">
+  <a href="assets/a2a-conversations.png"><img src="assets/a2a-conversations.png" alt="A2A Conversations panel (Light & Dark themes)" width="840" /></a>
+</p>
+
 ## Where to run it
 
 Hosting is separate from license mode. You can run **`single_user`** on your laptop **or** on a
@@ -398,6 +406,7 @@ The web UI is a multi-pane workspace. Core views:
 | **FileView** | Browse and open project files in the browser without leaving the session. |
 | **Terminal** | In-browser terminal attached to the workspace — run commands beside the agent. |
 | **Browser** | Embedded browser the agent (and you) can drive — open pages and verify UI changes in place. |
+| **Process & Debug** | Discover, monitor, and debug running apps & devices (`/process`) with platform-native debuggers, live telemetry, ANSI logs, and shared User/Tossakan breakpoints. |
 | **Artifacts** | Multi-format visual workspace for Slide Decks, Documents, Spreadsheets, and Dashboards with Office (Word, Excel, PowerPoint) and CSV import/export, live sidecar chat, and precision block targeting. |
 | **Connectors** | Manage enterprise service integrations across Git, SDLC, Databases, Monitoring, Security, Knowledge, and custom APIs with environment scoping. |
 | **Plan** | Structured plan for the current idea — ordered steps, dependencies, status, and progress. |
@@ -662,6 +671,59 @@ query metrics, inspect database schemas, and trigger builds under strict permiss
 
 ---
 
+## Process Monitor & Multi-Stack Debugger (`/process`)
+
+Inspect live processes, stream colored console output, track CPU/memory/port telemetry, and attach
+real debuggers directly from the web UI — using **platform/SDK-native debuggers** with no third-party
+VS Code extensions required.
+
+### Supported Tech Stacks
+
+| Stack | Native Backend |
+|---|---|
+| **C / C++ / Rust / Swift / Xcode** | `lldb-dap` (macOS prefers CommandLineTools `lldb-dap`, with `gdb -i dap` fallback on Linux/Windows) |
+| **Java / Android** | JDK built-in `jdb` (`+ adb forward` for Android JDWP & `logcat`) |
+| **Node.js / TypeScript** | Native WebSocket Chrome DevTools Protocol (`--inspect` ports) |
+| **Go / Python** | `dlv dap` / `debugpy.adapter` |
+
+### Key Features
+
+- **Focused Target Picker** — Segmented **Debuggable** and **Processes** tabs with live counts,
+  instant filtering, and custom **Launch & Monitor** / **Launch & Debug** commands. Non-debuggable
+  local PIDs offer **Inspect Stats** (`Telemetry` view); active sessions hide the picker until you
+  switch targets or press **Stop**.
+- **Full-Featured Web Debugger** — Single-row segmented transport toolbar (Resume/Pause, Stop, Step
+  Over/Into/Out, Mute Breakpoints), Threads & Frames with framework filtering, Variables & Evaluate,
+  ANSI-colored Console with sticky auto-scroll, and live CPU/Memory/Threads/Ports telemetry.
+- **Shared User + Tossakan Debugging** — Both you and the agent can set breakpoints (with optional
+  `reason`), read the live **Tossakan Research** event feed, and coordinate via a per-user control
+  lease (**Take Over**). Logs, telemetry, and breakpoints stay isolated per session when switching
+  processes.
+- **Cross-Platform, Multilingual & Themed** — Works on macOS, Linux, and Windows; supports Light and
+  Dark themes and all 10 UI locales.
+
+#### Screenshots (Light & Dark themes)
+
+**Target Picker (`Debuggable` / `Processes` tabs)**
+
+<p align="center">
+  <a href="assets/debug-picker.png"><img src="assets/debug-picker.png" alt="Process & Debug target picker (Light & Dark themes)" width="840" /></a>
+</p>
+
+**Paused Debugger Session (Threads, Frames, Variables, ANSI Logs & Control Lease)**
+
+<p align="center">
+  <a href="assets/debug-paused.png"><img src="assets/debug-paused.png" alt="Process & Debug paused session (Light & Dark themes)" width="840" /></a>
+</p>
+
+**Monitor-Only Mode (ANSI Console Logs & Telemetry)**
+
+<p align="center">
+  <a href="assets/debug-monitor.png"><img src="assets/debug-monitor.png" alt="Process & Debug monitor-only mode (Light & Dark themes)" width="840" /></a>
+</p>
+
+---
+
 ## Advanced Execution, Automation & Resilience
 
 `tossakan` is engineered for dependable, unattended production workflows. Beyond interactive chat,
@@ -822,6 +884,7 @@ Manage environment-scoped and encrypted variables with `/env` or `/variable`:
 | `/env` | Open profile panel on Environment variables. |
 | `/variable` | Open profile panel on User variables. |
 | `/agent` | Inspect or manage running sub-agents. |
+| `/process` | Open the Process Monitor & Multi-Stack Debugger pane (aliases: `/processes`, `/debug`). |
 
 ### Memory, search & review
 
