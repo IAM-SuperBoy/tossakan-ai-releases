@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://iam-superboy.github.io/tossakan-ai-releases/sitemap.xml
