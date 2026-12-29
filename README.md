@@ -13,6 +13,7 @@
     <img alt="License" src="assets/badge-license.svg" />
     <img alt="Author" src="assets/badge-author.svg" />
   </p>
+  <p>Created by <strong>Nattawut Ngampatipatpong</strong> (<a href="https://github.com/IAM-SuperBoy">IAM-SuperBoy</a>)</p>
 </div>
 
 > **This release is `single_user`.** The public download is a full solo agent harness (web UI,
@@ -450,6 +451,10 @@ Drill into any task or sub-agent to inspect its live transcript and status witho
 
 <p align="center">
   <a href="assets/subagents-panel.png"><img src="assets/subagents-panel.png" alt="Sub-agent board with live streams, reports, and token costs" width="900" /></a>
+</p>
+
+<p align="center">
+  <a href="assets/fileview-multirepo.png"><img src="assets/fileview-multirepo.png" alt="Multi-repo FileView and editor tabs with per-repo Git branches and status badges" width="840" /></a>
 </p>
 
 <p align="center">
