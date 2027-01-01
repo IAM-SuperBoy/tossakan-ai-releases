@@ -7,12 +7,13 @@
   <p><strong>The world's most advanced AI harness.</strong></p>
 
   <p>
+    <a href="https://github.com/IAM-SuperBoy/tossakan-ai-releases/releases/tag/v2.19.0"><img alt="Version" src="assets/badge-version.svg" /></a>
     <img alt="Platform" src="assets/badge-platform.svg" />
-    <img alt="Version" src="assets/badge-version.svg" />
     <img alt="Release" src="assets/badge-release.svg" />
     <img alt="License" src="assets/badge-license.svg" />
     <img alt="Author" src="assets/badge-author.svg" />
   </p>
+  <p><strong>Latest Release:</strong> <a href="https://github.com/IAM-SuperBoy/tossakan-ai-releases/releases/tag/v2.19.0">v2.19.0</a> ({{RELEASE_DATE}}) &middot; <a href="https://github.com/IAM-SuperBoy/tossakan-ai-releases/releases">All Releases</a></p>
   <p>Created by <strong>Nattawut Ngampatipatpong</strong> (<a href="https://github.com/IAM-SuperBoy">IAM-SuperBoy</a>) &middot; <a href="https://iam-superboy.github.io/tossakan-ai-releases/">Project Website</a></p>
 </div>
 
@@ -951,6 +952,16 @@ Manage environment-scoped and encrypted variables with `/env` or `/variable`:
 | `/security-review` | Run a security-focused review. |
 | `/stat` | Show session statistics for the **current idea**. |
 | `/channel stat` | Channel-wide session statistics across **all ideas** in the channel. |
+
+### Connecting AI providers (`/login`)
+
+Run `/login` in chat to configure your personal API keys or OAuth logins (Anthropic, OpenAI,
+Google Gemini, GitHub Copilot, Azure OpenAI, DeepSeek, NVIDIA NIM, Meta Muse Spark, Bedrock Mantle,
+and local Ollama). Any unconfigured provider falls back to the organization default.
+
+<p align="center">
+  <a href="assets/login-provider.png"><img src="assets/login-provider.png" alt="Provider Login modal (/login) supporting API keys and OAuth across AI providers" width="820" /></a>
+</p>
 
 ### Code graph
 
