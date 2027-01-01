@@ -954,6 +954,10 @@ Manage environment-scoped and encrypted variables with `/env` or `/variable`:
 
 ### Code graph
 
+<p align="center">
+  <a href="assets/code-graph.png"><img src="assets/code-graph.png" alt="Interactive Code Graph showing packages, classes, search, and language filters" width="760" /></a>
+</p>
+
 | Command | What it does |
 |---|---|
 | `/index-repo` | Index the whole repository into the built-in code graph (repeat until coverage converges, then sync). |
