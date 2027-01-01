@@ -76,6 +76,18 @@
     <p><strong>Same idea. Same room. Same tool.</strong></p>
     <p>Inspired by <strong>Tossakan</strong> — the legendary ten-headed king able to focus on many fronts at once — Tossakan AI is built around one simple belief: people and AI agents work better when they share the <strong>same room</strong>. Instead of losing context across isolated chat windows, terminals, and branches, everyone comes to one place to think, build, debug, and ship together.</p>
 
+    <h2>Headless Architecture &amp; Controlled Permissions</h2>
+    <p>Tossakan AI runs as a <strong>headless agent harness</strong> that stays alive independently of any open window. Multiple users can attach from their web browsers at any time — closing a tab or disconnecting never stops running tasks, enabling continuous, real-time collaboration between people and AI agents.</p>
+    <pre><code>Web Browser (User A) ──┐
+Web Browser (User B) ──┼──►  Headless Agent Harness  ──►  Parallel Agents &amp; Tasks
+Web Browser (User C) ──┘     (persistent rooms, state,     (isolated Git worktrees,
+                              logs &amp; live streaming)        tools, terminal, browser)</code></pre>
+    <ul>
+      <li><strong>Always-on execution:</strong> long-running tasks and background agents keep running even when every browser disconnects.</li>
+      <li><strong>Reattach anytime:</strong> open any browser to resume the live stream, file changes, and history in the same room.</li>
+      <li><strong>Controlled environment &amp; fixed permissions:</strong> run the headless harness in a locked-down host or container with a fixed set of permissions (scoped paths, allowed tools, <code>/readonly</code> / <code>/nonet</code> safety modes, egress rules, and full audit trails).</li>
+    </ul>
+
     <h2>Quick Install</h2>
     <pre><code>curl -fsSL https://github.com/IAM-SuperBoy/tossakan-ai-releases/releases/latest/download/install.sh | sh</code></pre>
 
