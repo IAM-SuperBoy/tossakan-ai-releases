@@ -102,6 +102,9 @@ at any time — closing a tab or disconnecting never stops the work.
   host or container with an explicit, fixed set of permissions (scoped directories, allowed tools,
   `/readonly` / `/nonet` safety modes, egress rules, and a full audit trail) — so teams collaborate
   safely without handing agents unrestricted access.
+- **Share powerful compute across the team:** run the headless harness on one powerful workstation
+  or server while developers connect from any lightweight laptop using only a web browser — no need
+  to duplicate heavy local toolchains, GPUs, or build environments on every machine.
 
 > *Note: This public release is `single_user`. Team / `multi_users` accounts with separate logins
 > are available in the licensed edition.*
