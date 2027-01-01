@@ -173,7 +173,7 @@ the background and get your terminal back immediately:
 ~/.local/share/tossakan-releases/tossakan.sh start -d
 ```
 
-**To use Tossakan, open your favorite web browser** (Chrome, Edge, Safari, Firefox, Arc, etc.) and navigate to the URL printed on start (for example `http://localhost:3000`):
+**To connect to the headless Tossakan harness, open any regular web browser** (Chrome, Edge, Safari, Firefox, Arc, etc.) and navigate to the URL printed on start (for example `http://localhost:3000`):
 
 ```text
 Web UI listening on http://localhost:3000
@@ -412,8 +412,10 @@ invites are a **team-license** capability — see [What is Tossakan?](#what-is-t
 
 ## Web interface
 
-Tossakan runs directly in **your favorite web browser** — after `start`, simply open the
-URL printed in the terminal in Chrome, Edge, Safari, Firefox, or Arc (no separate desktop app is required).
+You connect to the headless Tossakan harness from **any regular web browser** — after
+`start`, open the URL printed in the terminal in Chrome, Edge, Safari, Firefox, or Arc to
+communicate with Tossakan according to your permissions on each **channel or idea**
+(no separate desktop app is required).
 
 In **`single_user`**, that browser session is yours alone. In **`multi_users` / team**, everyone
 invited to the channel sees the same idea, channel, and agent session.
