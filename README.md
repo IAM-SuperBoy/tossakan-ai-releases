@@ -13,7 +13,7 @@
     <img alt="License" src="assets/badge-license.svg" />
     <img alt="Author" src="assets/badge-author.svg" />
   </p>
-  <p><strong>Latest Release:</strong> <a href="https://github.com/IAM-SuperBoy/tossakan-ai-releases/releases/tag/v2.19.0">v2.19.0</a> ({{RELEASE_DATE}}) &middot; <a href="https://github.com/IAM-SuperBoy/tossakan-ai-releases/releases">All Releases</a></p>
+  <p><strong>Latest Release:</strong> <a href="https://github.com/IAM-SuperBoy/tossakan-ai-releases/releases/tag/v2.19.0">v2.19.0</a> (2027-01-01) &middot; <a href="https://github.com/IAM-SuperBoy/tossakan-ai-releases/releases">All Releases</a></p>
   <p>Created by <strong>Nattawut Ngampatipatpong</strong> (<a href="https://github.com/IAM-SuperBoy">IAM-SuperBoy</a>) &middot; <a href="https://iam-superboy.github.io/tossakan-ai-releases/">Project Website</a></p>
 </div>
 
