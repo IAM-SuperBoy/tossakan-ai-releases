@@ -13,7 +13,7 @@
     <img alt="License" src="assets/badge-license.svg" />
     <img alt="Author" src="assets/badge-author.svg" />
   </p>
-  <p>Created by <strong>Nattawut Ngampatipatpong</strong> (<a href="https://github.com/IAM-SuperBoy">IAM-SuperBoy</a>)</p>
+  <p>Created by <strong>Nattawut Ngampatipatpong</strong> (<a href="https://github.com/IAM-SuperBoy">IAM-SuperBoy</a>) &middot; <a href="https://iam-superboy.github.io/tossakan-ai-releases/">Project Website</a></p>
 </div>
 
 > **This release is `single_user`.** The public download is a full solo agent harness (web UI,
