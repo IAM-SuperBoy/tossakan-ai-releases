@@ -23,6 +23,8 @@
     "@type": "SoftwareApplication",
     "name": "Tossakan AI",
     "alternateName": "Tossakan",
+    "softwareVersion": "2.19.0",
+    "dateModified": "2027-01-01",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "macOS, Linux, Windows",
     "url": "https://iam-superboy.github.io/tossakan-ai-releases/",
@@ -37,17 +39,35 @@
   }
   </script>
   <style>
-    :root { color-scheme: light dark; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    :root {
+      color-scheme: light dark;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --brand: #16a34a;
+      --brand-hover: #15803d;
+      --brand-fg: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --brand: #22c55e;
+        --brand-hover: #16a34a;
+        --brand-fg: #052e16;
+      }
+    }
     body { margin: 0; padding: 2rem 1.25rem; max-width: 960px; margin-inline: auto; line-height: 1.6; }
+    a { color: var(--brand); }
+    a:hover { color: var(--brand-hover); }
     header { text-align: center; padding: 2rem 0 1.5rem; }
     header img.logo { width: 120px; height: 120px; border-radius: 16px; }
     h1 { margin: 0.75rem 0 0.25rem; font-size: 2.2rem; }
     .tagline { font-size: 1.15rem; opacity: 0.85; margin: 0.25rem 0; }
     .author { font-size: 0.95rem; opacity: 0.8; }
+    .release-meta { font-size: 0.95rem; margin: 0.5rem 0 0; }
     .cta { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 1.25rem; }
-    .btn { display: inline-block; padding: 0.65rem 1.25rem; border-radius: 8px; text-decoration: none; font-weight: 600; border: 1px solid #0969da; }
-    .btn.primary { background: #0969da; color: #fff; }
-    .btn.secondary { color: #0969da; }
+    .btn { display: inline-block; padding: 0.65rem 1.25rem; border-radius: 8px; text-decoration: none; font-weight: 600; border: 1px solid var(--brand); transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
+    .btn.primary { background: var(--brand); color: var(--brand-fg); }
+    .btn.primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); color: var(--brand-fg); }
+    .btn.secondary { color: var(--brand); }
+    .btn.secondary:hover { border-color: var(--brand-hover); color: var(--brand-hover); background: rgba(22, 163, 74, 0.08); }
     img.hero { width: 100%; border-radius: 10px; border: 1px solid rgba(128,128,128,0.25); margin: 1.5rem 0; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
     .card { padding: 1rem 1.1rem; border-radius: 10px; border: 1px solid rgba(128,128,128,0.25); }
@@ -63,8 +83,9 @@
     <h1>Tossakan AI</h1>
     <p class="tagline">Collaborative multi-agent AI coding harness built for speed with cutting-edge technology.</p>
     <p class="author">Created by <strong>Nattawut Ngampatipatpong</strong> (<a href="https://github.com/IAM-SuperBoy">IAM-SuperBoy</a>)</p>
+    <p class="release-meta"><strong>Latest Release:</strong> <a href="https://github.com/IAM-SuperBoy/tossakan-ai-releases/releases/tag/v2.19.0">v2.19.0</a> (2027-01-01) &middot; <a href="https://github.com/IAM-SuperBoy/tossakan-ai-releases/releases">All Releases</a></p>
     <div class="cta">
-      <a class="btn primary" href="https://github.com/IAM-SuperBoy/tossakan-ai-releases/releases/latest">Download Latest Release</a>
+      <a class="btn primary" href="https://github.com/IAM-SuperBoy/tossakan-ai-releases/releases/latest">Download Latest Release (v2.19.0)</a>
       <a class="btn secondary" href="https://github.com/IAM-SuperBoy/tossakan-ai-releases">Documentation &amp; README</a>
     </div>
   </header>
