@@ -79,6 +79,35 @@
 
 ---
 
+## Architecture: Headless Harness, Live Collaboration
+
+Tossakan runs as a **headless agent harness** that stays alive independently of any
+open window. One or more people can **attach to the same running session from their web browser**
+at any time — closing a tab or disconnecting never stops the work.
+
+```text
+  Web Browser (User A) ──┐
+  Web Browser (User B) ──┼──►  Headless Agent Harness  ──►  Parallel Agents & Tasks
+  Web Browser (User C) ──┘     (persistent rooms, state,     (isolated Git worktrees,
+                                logs & live streaming)        tools, terminal, browser)
+```
+
+- **Always-on execution:** long-running tasks, plans, and background agents continue even when
+  every browser disconnects.
+- **Reattach anytime:** open a browser from any device and pick up the exact live stream, file
+  changes, and conversation history.
+- **True human + agent collaboration:** people and AI agents share the same room (`Project →
+  Channel → Idea`), see the same state, and steer work together in real time.
+- **Controlled environment & fixed permissions:** deploy the headless harness inside a locked-down
+  host or container with an explicit, fixed set of permissions (scoped directories, allowed tools,
+  `/readonly` / `/nonet` safety modes, egress rules, and a full audit trail) — so teams collaborate
+  safely without handing agents unrestricted access.
+
+> *Note: This public release is `single_user`. Team / `multi_users` accounts with separate logins
+> are available in the licensed edition.*
+
+---
+
 ## Install
 
 ### macOS / Linux
